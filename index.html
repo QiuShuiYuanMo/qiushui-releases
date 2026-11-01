@@ -4,15 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>秋水桥梁 · 客户端下载</title>
-<meta name="description" content="秋水桥梁官方下载页：Windows、macOS（Intel / Apple Silicon）、Android 客户端安装包，附 SHA256 校验值。">
+<meta name="description" content="秋水桥梁官方下载页：Windows、macOS（Intel / Apple Silicon）、Android、Linux 客户端安装包，附 SHA256 校验值。">
 <meta name="color-scheme" content="dark light">
 <meta property="og:title" content="秋水桥梁 · 客户端下载">
-<meta property="og:description" content="Windows / macOS / Android 客户端安装包下载，附 SHA256 校验。">
+<meta property="og:description" content="Windows / macOS / Android / Linux 客户端安装包下载，附 SHA256 校验。">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=2.5.0">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f172a'/%3E%3Cpath d='M8 20c4-8 12-8 16 0' stroke='%2322c55e' stroke-width='2.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <script>
   // 尽早应用主题，避免首屏闪白。
@@ -35,7 +35,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16c3.5-7 11.5-7 15 0"/><path d="M6 20h12"/></svg>
       </span>
       <span>秋水桥梁</span>
-      <span class="version-pill" id="version-pill" aria-label="当前版本">v2.4.19</span>
+      <span class="version-pill" id="version-pill" aria-label="当前版本">v2.5.0</span>
     </a>
 
     <nav class="header-nav" aria-label="页面导航">
@@ -62,7 +62,7 @@
       <p class="eyebrow">官方下载</p>
       <h1>把连接，交给秋水桥梁。</h1>
       <p class="lede">
-        Windows、macOS、Android 三端客户端都在这里。每个安装包都提供 SHA256 校验值，
+        Windows、macOS、Android、Linux 多平台客户端都在这里。每个安装包都提供 SHA256 校验值，
         Android 使用生产证书签名，Windows 安装包带数字签名防篡改。
       </p>
 
@@ -78,9 +78,9 @@
       </div>
 
       <div class="meta-row">
-        <span class="meta-chip">版本 <strong id="meta-version">v2.4.19</strong></span>
-        <span class="meta-chip">发布 <strong id="meta-date">2026-10-18</strong></span>
-        <span class="meta-chip">平台 <strong>Windows · macOS · Android</strong></span>
+        <span class="meta-chip">版本 <strong id="meta-version">v2.5.0</strong></span>
+        <span class="meta-chip">发布 <strong id="meta-date">2026-11-01</strong></span>
+        <span class="meta-chip">平台 <strong>Windows · macOS · Android · Linux</strong></span>
       </div>
     </div>
   </section>
@@ -90,7 +90,7 @@
       <div class="section-head">
         <div>
           <h2>下载客户端</h2>
-          <p>选择与你的设备匹配的版本。不确定时：Windows 用安装包，Android 用通用包，macOS 按芯片选择。</p>
+          <p>选择与你的设备匹配的版本。不确定时：Windows 用安装包，Ubuntu/Linux x86_64 用 AppImage，Android 用通用包，macOS 按芯片选择。</p>
         </div>
       </div>
       <div class="platform-grid" id="platform-grid">
@@ -168,6 +168,10 @@
             或按住 Control 点击应用图标 → 打开。Apple Silicon 机器请下载 arm64 版本。</p>
         </details>
         <details>
+          <summary>Linux 该装哪个包？</summary>
+          <p>Ubuntu/Debian 用户可安装 <code>.deb</code> 包；其他发行版或希望免安装时可使用 <code>AppImage</code>。首次运行 AppImage 前执行 <code>chmod +x</code>。Linux TUN 模式需要 root 或为内置 sing-box 授予 <code>CAP_NET_ADMIN</code>，否则客户端会提示切换到本地混合代理。</p>
+        </details>
+        <details>
           <summary>Android 该装哪个包？</summary>
           <p>不确定就用 <code>universal</code> 通用包。追求体积可用 <code>arm64-v8a</code>（近几年的手机基本都是）。
             <code>armeabi-v7a</code> 面向 32 位旧设备，<code>x86_64</code> 面向模拟器。</p>
@@ -194,6 +198,6 @@
   </div>
 </footer>
 
-<script src="app.js" defer></script>
+<script src="app.js?v=2.5.0" defer></script>
 </body>
 </html>

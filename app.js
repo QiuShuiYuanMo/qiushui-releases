@@ -19,6 +19,7 @@
     windows: '<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/>',
     apple: '<path d="M12 4v16"/><path d="M8.5 7.5h7"/><path d="M9 16.5h6"/><path d="M7.5 4.5 5 2M16.5 4.5 19 2"/>',
     android: '<rect x="6" y="3" width="12" height="18" rx="2"/><path d="M10 6h4M11 18h2"/>',
+    linux: '<path d="M8.5 4.5 6 7v7l2.5 2.5h7L18 14V7l-2.5-2.5z"/><path d="M9 10h.01M15 10h.01M9.5 14.5h5"/>',
     code: '<path d="m9 8-5 4 5 4"/><path d="m15 8 5 4-5 4"/>',
     shield: '<path d="M12 3 5 6v6c0 4 3 7 7 9 4-2 7-5 7-9V6z"/>'
   };
@@ -59,6 +60,7 @@
     if (ua.indexOf('android') !== -1) return 'android';
     if (ua.indexOf('windows') !== -1) return 'windows';
     if (ua.indexOf('mac os') !== -1 || ua.indexOf('macintosh') !== -1) return 'macos';
+    if (ua.indexOf('linux') !== -1) return 'linux';
     return null;
   }
 
@@ -81,7 +83,8 @@
   var PLATFORM_META = {
     windows: { title: 'Windows', sub: 'Windows 10 / 11 · x64', icon: 'windows' },
     macos: { title: 'macOS', sub: 'Intel 与 Apple Silicon', icon: 'apple' },
-    android: { title: 'Android', sub: 'Android 7.0 及以上', icon: 'android' }
+    android: { title: 'Android', sub: 'Android 7.0 及以上', icon: 'android' },
+    linux: { title: 'Linux', sub: 'Ubuntu 22.04+ · x86_64', icon: 'linux' }
   };
 
   var SIGN_BADGE = {
@@ -152,8 +155,10 @@
           .concat(byKind(data, 'macos', 'zip').filter(function (a) { return a.arch === arch; }))
           .concat(byKind(data, 'macos', 'dmg').filter(function (a) { return a.arch !== arch; }))
           .concat(byKind(data, 'macos', 'zip').filter(function (a) { return a.arch !== arch; }));
-      } else {
+      } else if (platform === 'android') {
         rows = byKind(data, 'android', 'apk').concat(byKind(data, 'android', 'aab'));
+      } else {
+        rows = byKind(data, 'linux', 'appimage').concat(byKind(data, 'linux', 'deb'));
       }
 
       rows.forEach(function (asset) { list.appendChild(downloadRow(asset)); });
@@ -173,6 +178,7 @@
       target = byKind(data, 'macos', 'dmg').filter(function (a) { return a.arch === arch; })[0]
         || byKind(data, 'macos', 'dmg')[0];
     } else if (detected === 'android') target = byKind(data, 'android', 'apk')[0];
+    else if (detected === 'linux') target = byKind(data, 'linux', 'appimage')[0] || byKind(data, 'linux', 'deb')[0];
 
     if (target) {
       primary.href = target.url;
