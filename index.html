@@ -63,7 +63,7 @@
       <h1>把连接，交给秋水桥梁。</h1>
       <p class="lede">
         Windows、macOS、Android、Linux 多平台客户端都在这里。每个安装包都提供 SHA256 校验值，
-        Android 使用生产证书签名，Windows 安装包带数字签名防篡改。
+        Android 使用生产证书签名；Windows 安装包的签名状态请查看下载条目。
       </p>
 
       <div class="hero-actions">
@@ -123,7 +123,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
         <span><strong>为什么哈希不能写进安装包？</strong>
           文件自身的哈希依赖文件内容，写进去就改变了内容；而且哈希跟着文件一起传播，攻击者改完重算即可。
-          真正有效的是「签名」+「把哈希发布在文件之外」——本页两者都提供。</span>
+          请从可信发布渠道获取校验值；数字签名状态以各下载条目为准。</span>
       </div>
 
       <div class="table-shell">
@@ -158,9 +158,8 @@
       <div class="faq">
         <details open>
           <summary>Windows 提示「未知发布者」，是病毒吗？</summary>
-          <p>不是。安装包使用<strong>自签名证书</strong>签名——它没有被公共 CA 背书，所以 Windows 不认识签发者。
-            签名本身仍然有效：任何对文件的改动都会让签名失效。若想消除提示，可把随附的
-            <code>codesign-cert.cer</code> 导入「受信任的根证书颁发机构」。</p>
+          <p>本次 Windows 安装包未签名，系统可能显示「未知发布者」。请仅从本页官方渠道下载，
+            并在安装前核对 SHA256；不要为此导入未知证书。</p>
         </details>
         <details>
           <summary>macOS 打不开，提示「无法验证开发者」怎么办？</summary>
