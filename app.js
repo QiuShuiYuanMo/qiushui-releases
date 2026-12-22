@@ -5,8 +5,8 @@
   const platforms = {
     windows: { name: 'Windows', description: 'Windows 10 / 11 · x64', hint: '适用于 64 位 Windows 电脑。' },
     android: { name: 'Android', description: 'Android 7.0 及以上', hint: '不确定手机架构时，选择通用 APK。' },
-    linux: { name: 'Linux', description: 'x86_64 · AppImage / DEB', hint: 'Ubuntu 和 Debian 可选择 DEB，其他发行版可试用 AppImage。' },
-    macos: { name: 'macOS', description: 'Apple Silicon / Intel', hint: '在苹果菜单的「关于本机」中查看芯片。M 系列请选择 Apple Silicon。' }
+    linux: { name: 'Linux', description: 'x86_64 / ARM64 · AppImage / DEB', hint: 'Ubuntu 和 Debian 可选择 DEB，其他发行版可试用 AppImage；ARM64 设备请选择 arm64 安装包。' },
+    macos: { name: 'macOS', description: 'Apple Silicon / Intel', hint: '在苹果菜单的「关于本机」中查看芯片。M 系列请选择 Apple Silicon，Intel 芯片请选择 Intel。' }
   };
   const signatures = { release: '正式签名', unsigned: '未签名', 'self-signed': '自签名', signed: '已签名' };
   const $ = id => document.getElementById(id);

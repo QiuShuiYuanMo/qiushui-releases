@@ -15,8 +15,8 @@
   <script>
     try { if (localStorage.getItem('qsb-theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch {}
   </script>
-  <link rel="stylesheet" href="styles.css?v=maple-1">
-  <script defer src="app.js?v=maple-1"></script>
+  <link rel="stylesheet" href="styles.css?v=maple-2">
+  <script defer src="app.js?v=maple-2"></script>
 </head>
 <body id="top">
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -110,8 +110,8 @@
         <div class="faq-list">
           <details><summary>Windows 安装时显示「未知发布者」怎么办？</summary><p>未签名的安装包可能触发此提示。请确认下载链接来自官方 GitHub 发布页，再用上方的<a href="#verify">文件校验</a>核对 SHA256。校验值不一致时请勿安装，也不要导入来源不明的证书。</p></details>
           <details><summary>Android 手机应该下载哪个版本？</summary><p>不确定架构时选通用 APK。近年的手机通常适用 arm64-v8a，32 位旧设备选 armeabi-v7a，x86_64 主要用于模拟器。AAB 是应用商店分发包，不能直接点击安装。</p></details>
-          <details><summary>Linux 选 AppImage 还是 DEB？</summary><p>Ubuntu 和 Debian 用户可以用 DEB 安装包。其他 x86_64 发行版可试用 AppImage，首次运行前请在文件属性中允许执行，或使用 <code>chmod +x 文件名.AppImage</code>。TUN 模式需要相应的网络管理权限。</p></details>
-          <details><summary>如何选择 macOS 芯片版本？</summary><p>在苹果菜单的「关于本机」里查看芯片。Apple M 系列选择 Apple Silicon，Intel 处理器选择 Intel。优先下载 DMG，ZIP 为压缩包。如果系统提示无法验证开发者，请先确认下载来源并核对对应版本的校验值。</p></details>
+          <details><summary>Linux 选 AppImage 还是 DEB？</summary><p>Ubuntu 和 Debian 用户可以用 DEB 安装包。其他发行版可试用 AppImage，首次运行前请在文件属性中允许执行，或使用 <code>chmod +x 文件名.AppImage</code>。x86_64 与 ARM64 设备都有对应安装包，可用 <code>uname -m</code> 查看架构（x86_64 或 aarch64）。TUN 模式需要相应的网络管理权限。</p></details>
+          <details><summary>如何选择 macOS 芯片版本？</summary><p>在苹果菜单的「关于本机」里查看芯片。Apple M 系列选择 Apple Silicon，Intel 处理器选择 Intel。优先下载 DMG，ZIP 为压缩包。本版 macOS 安装包未做代码签名与公证，首次打开可能提示无法验证开发者，请先在「系统设置 → 隐私与安全性」中允许，或右键选择「打开」，同时核对本页校验值。</p></details>
           <details><summary>如何手动核对 SHA256？</summary><p>Windows 在终端输入 <code>certutil -hashfile 文件名 SHA256</code>，macOS 使用 <code>shasum -a 256 文件名</code>，Linux 使用 <code>sha256sum 文件名</code>。将文件名换成实际路径，结果应与本页对应文件的 64 位校验值完全相同。</p></details>
         </div>
       </section>
